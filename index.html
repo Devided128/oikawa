@@ -13,27 +13,32 @@
 
         body {
             background: #020805;
-            color: #00ff55;
+            min-height: 100vh;
+            margin: 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            margin: 0;
             overflow: auto;
             font-family: monospace;
         }
 
         .container {
+            width: 100%;
             text-align: center;
-            animation: appear 2s ease;
             padding: 20px;
+            animation: appear 2s ease;
         }
 
         pre {
+            display: inline-block;
+            text-align: left;
+            white-space: pre;
+            overflow-x: auto;
+            max-width: 100%;
             font-size: clamp(5px, 1.1vw, 14px);
-            font-weight: bold;
             line-height: 1.5;
-            color: #008f39;
+            font-weight: bold;
+            color: #00ff55;
             text-shadow:
                 0 0 5px #00ff55,
                 0 0 15px #008f39,
@@ -41,19 +46,10 @@
             animation: flicker 3s infinite;
         }
 
-        .subtitle {
-            color: #00aa44;
-            letter-spacing: 8px;
-            font-size: 12px;
-            margin-top: 40px;
-            text-shadow: 0 0 10px #00ff55;
-        }
-
         @keyframes flicker {
             0%, 18%, 22%, 50%, 52%, 100% {
                 opacity: 1;
             }
-
             20%, 51% {
                 opacity: 0.45;
             }
@@ -64,7 +60,6 @@
                 opacity: 0;
                 transform: scale(0.9);
             }
-
             to {
                 opacity: 1;
                 transform: scale(1);
@@ -87,19 +82,14 @@
 
 <body>
     <div class="container">
-
-<pre>
-,ad8888ba,   88 88
+<pre>,ad8888ba,   88 88
 d8"'    `"8b  "" 88
 d8'        `8b    88
 88          88 88 88   ,d8  ,adPPYYba, 8b      db      d8 ,adPPYYba,
 88          88 88 88 ,a8"   ""     `Y8 `8b    d88b    d8' ""     `Y8
 Y8,        ,8P 88 8888[     ,adPPPPP88  `8b  d8'`8b  d8'  ,adPPPPP88
  Y8a.    .a8P  88 88`"Yba,  88,    ,88   `8bd8'  `8bd8'   88,    ,88
-  `"Y8888Y"'   88 88   `Y8a `"8bbdP"Y8     YP      YP     `"8bbdP"Y8
-</pre>
-
-        <div class="subtitle">SYSTEM ONLINE</div>
+  `"Y8888Y"'   88 88   `Y8a `"8bbdP"Y8     YP      YP     `"8bbdP"Y8</pre>
     </div>
 </body>
 </html>
