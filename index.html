@@ -1,21 +1,105 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Oikawa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #020805;
+            color: #00ff55;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: auto;
+            font-family: monospace;
+        }
+
+        .container {
+            text-align: center;
+            animation: appear 2s ease;
+            padding: 20px;
+        }
+
+        pre {
+            font-size: clamp(5px, 1.1vw, 14px);
+            font-weight: bold;
+            line-height: 1.5;
+            color: #008f39;
+            text-shadow:
+                0 0 5px #00ff55,
+                0 0 15px #008f39,
+                0 0 30px #005522;
+            animation: flicker 3s infinite;
+        }
+
+        .subtitle {
+            color: #00aa44;
+            letter-spacing: 8px;
+            font-size: 12px;
+            margin-top: 40px;
+            text-shadow: 0 0 10px #00ff55;
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 50%, 52%, 100% {
+                opacity: 1;
+            }
+
+            20%, 51% {
+                opacity: 0.45;
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                transparent 0px,
+                rgba(0, 255, 70, 0.04) 2px,
+                transparent 4px
+            );
+        }
+    </style>
 </head>
-<body style="background:#111; color:white;">
-    <pre>                                                                      
-  ,ad8888ba,   88 88                                                  
- d8"'    `"8b  "" 88                                                  
-d8'        `8b    88                                                  
-88          88 88 88   ,d8  ,adPPYYba, 8b      db      d8 ,adPPYYba,  
-88          88 88 88 ,a8"   ""     `Y8 `8b    d88b    d8' ""     `Y8  
-Y8,        ,8P 88 8888[     ,adPPPPP88  `8b  d8'`8b  d8'  ,adPPPPP88  
- Y8a.    .a8P  88 88`"Yba,  88,    ,88   `8bd8'  `8bd8'   88,    ,88  
-  `"Y8888Y"'   88 88   `Y8a `"8bbdP"Y8     YP      YP     `"8bbdP"Y8  
-                                                                      
-                                                                      
+
+<body>
+    <div class="container">
+
+<pre>
+,ad8888ba,   88 88
+d8"'    `"8b  "" 88
+d8'        `8b    88
+88          88 88 88   ,d8  ,adPPYYba, 8b      db      d8 ,adPPYYba,
+88          88 88 88 ,a8"   ""     `Y8 `8b    d88b    d8' ""     `Y8
+Y8,        ,8P 88 8888[     ,adPPPPP88  `8b  d8'`8b  d8'  ,adPPPPP88
+ Y8a.    .a8P  88 88`"Yba,  88,    ,88   `8bd8'  `8bd8'   88,    ,88
+  `"Y8888Y"'   88 88   `Y8a `"8bbdP"Y8     YP      YP     `"8bbdP"Y8
 </pre>
+
+        <div class="subtitle">SYSTEM ONLINE</div>
+    </div>
 </body>
 </html>
