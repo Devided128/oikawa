@@ -12,7 +12,7 @@
         }
 
         body {
-            background: #020805;
+            background: #050817;
             min-height: 100vh;
             margin: 0;
             display: flex;
@@ -26,7 +26,7 @@
             width: 100%;
             text-align: center;
             padding: 20px;
-            animation: appear 2s ease;
+            animation: appear 2s ease, float 5s ease-in-out infinite;
         }
 
         pre {
@@ -38,31 +38,54 @@
             font-size: clamp(5px, 1.1vw, 14px);
             line-height: 1.5;
             font-weight: bold;
-            color: #00ff55;
-            text-shadow:
-                0 0 5px #00ff55,
-                0 0 15px #008f39,
-                0 0 30px #005522;
-            animation: flicker 3s infinite;
+
+            background: linear-gradient(
+                90deg,
+                #164bff,
+                #4169e1,
+                #7655e8,
+                #a855f7
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+
+            filter: drop-shadow(0 0 5px #315cff)
+                    drop-shadow(0 0 15px #7040d8);
+
+            animation: glow 4s ease-in-out infinite alternate;
         }
 
-        @keyframes flicker {
-            0%, 18%, 22%, 50%, 52%, 100% {
-                opacity: 1;
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 5px #164bff)
+                        drop-shadow(0 0 12px #164bff);
             }
-            20%, 51% {
-                opacity: 0.45;
+
+            to {
+                filter: drop-shadow(0 0 8px #7655e8)
+                        drop-shadow(0 0 25px #a855f7);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
             }
         }
 
         @keyframes appear {
             from {
                 opacity: 0;
-                transform: scale(0.9);
             }
+
             to {
                 opacity: 1;
-                transform: scale(1);
             }
         }
 
@@ -71,9 +94,10 @@
             position: fixed;
             inset: 0;
             pointer-events: none;
+
             background: repeating-linear-gradient(
                 transparent 0px,
-                rgba(0, 255, 70, 0.04) 2px,
+                rgba(100, 100, 255, 0.025) 2px,
                 transparent 4px
             );
         }
